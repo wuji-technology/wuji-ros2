@@ -165,7 +165,7 @@ Status GloveSession::check_wait_state(const std::optional<TimePoint>& deadline) 
     return Status::failure("device connection cancelled");
   }
   if (deadline && hooks_.now() >= *deadline) {
-    return Status::failure("connect_timeout expired while connecting to a Wuji Glove");
+    return Status::failure("connect_timeout expired while connecting to a WUJI Glove");
   }
   return Status::success();
 }
@@ -294,7 +294,7 @@ Status GloveSession::connect(const GloveConnectConfig& config) {
       status = check_wait_state(deadline);
       if (!status) {
         if (!unknown_side_glove.empty()) {
-          status.message += "; Wuji Glove " + unknown_side_glove +
+          status.message += "; WUJI Glove " + unknown_side_glove +
                             " has an unknown hand side; upgrade its firmware or set serial_number";
         }
         return status;
@@ -345,7 +345,7 @@ Status GloveSession::connect(const GloveConnectConfig& config) {
         }
       }
       if (candidates.size() > 1) {
-        return Status::failure("multiple matching Wuji Gloves found; set serial_number");
+        return Status::failure("multiple matching WUJI Gloves found; set serial_number");
       }
       if (candidates.size() == 1) {
         target_kind = candidates.front().serial_number.empty() ? WUJI_CONNECT_TARGET_KIND_ADDR
@@ -405,7 +405,7 @@ Status GloveSession::connect(const GloveConnectConfig& config) {
         }
       }
       if (candidates.size() > 1) {
-        return Status::failure("multiple Wuji Gloves found; set serial_number");
+        return Status::failure("multiple WUJI Gloves found; set serial_number");
       }
       if (candidates.size() == 1) {
         target_kind = candidates.front().serial_number.empty() ? WUJI_CONNECT_TARGET_KIND_ADDR
@@ -441,7 +441,7 @@ Status GloveSession::connect(const GloveConnectConfig& config) {
     const auto remaining = *deadline - hooks_.now();
     const auto remaining_ms = std::chrono::duration_cast<std::chrono::milliseconds>(remaining);
     if (remaining <= std::chrono::steady_clock::duration::zero() || remaining_ms.count() <= 0) {
-      return Status::failure("connect_timeout expired while connecting to a Wuji Glove");
+      return Status::failure("connect_timeout expired while connecting to a WUJI Glove");
     }
     options.timeout_ms = static_cast<std::uint32_t>(
         std::min<std::int64_t>(remaining_ms.count(), std::numeric_limits<std::uint32_t>::max()));

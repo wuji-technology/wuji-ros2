@@ -73,23 +73,23 @@ def build_launch(driver_executable='wuji_glove_node'):
         DeclareLaunchArgument(
             'endpoint',
             default_value='',
-            description='SDK endpoint for the selected Wuji Glove.',
+            description='SDK endpoint for the selected WUJI Glove.',
         ),
         DeclareLaunchArgument(
             'serial_number',
             default_value='',
-            description='Serial number for the selected Wuji Glove.',
+            description='Serial number for the selected WUJI Glove.',
         ),
         DeclareLaunchArgument(
             'hand_side',
             default_value='',
             choices=['', 'left', 'right'],
-            description='Hand side for the selected Wuji Glove.',
+            description='Hand side for the selected WUJI Glove.',
         ),
         DeclareLaunchArgument(
             'connect_timeout',
             default_value='10.0',
-            description='Seconds to wait for a Wuji Glove connection.',
+            description='Seconds to wait for a WUJI Glove connection.',
         ),
     ]
     declarations.extend(
@@ -110,7 +110,7 @@ def build_launch(driver_executable='wuji_glove_node'):
                 OnProcessExit(
                     target_action=driver,
                     on_exit=[
-                        Shutdown(reason='Wuji Glove driver exited'),
+                        Shutdown(reason='WUJI Glove driver exited'),
                     ],
                 )
             ),

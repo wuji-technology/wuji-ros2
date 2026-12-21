@@ -1,6 +1,6 @@
 # wuji_glove_driver
 
-`wuji_glove_driver` connects one Wuji Glove to ROS2 and publishes its SDK data streams. It is a thin data adapter that preserves SDK timestamps, frame identifiers, and payload values. It doesn't create subscriptions, services, or actions, and it doesn't load a model, publish transforms, expose controls, or provide calibration interfaces.
+`wuji_glove_driver` connects one WUJI Glove to ROS2 and publishes its SDK data streams. It is a thin data adapter that preserves SDK timestamps, frame identifiers, and payload values. It doesn't create subscriptions, services, or actions, and it doesn't load a model, publish transforms, expose controls, or provide calibration interfaces.
 
 ## Run the Node
 
@@ -27,13 +27,13 @@ The node applies selectors in this priority order:
 1. `endpoint`
 2. `serial_number`
 3. `hand_side`
-4. Unique Wuji Glove discovery
+4. Unique WUJI Glove discovery
 
-With only `hand_side` set, the node scans until one Wuji Glove has that side in the SDK scan result. The SDK uses the side the glove reports. When the glove reports none, the SDK derives the side from the serial number. A glove whose side is still unknown is never selected by `hand_side`.
+With only `hand_side` set, the node scans until one WUJI Glove has that side in the SDK scan result. The SDK uses the side the glove reports. When the glove reports none, the SDK derives the side from the serial number. A glove whose side is still unknown is never selected by `hand_side`.
 
 An endpoint selects the connection directly. Any supplied serial number or hand side then validates the connected device. When both serial number and hand side are set, the serial number selects the device and the hand side validates it.
 
-With no selector, the node connects only after discovery finds one unique Wuji Glove. It keeps waiting when none are found and fails when multiple candidates are found. Set `serial_number` to disambiguate multiple devices. Selection, connection, identity reads, and retries share the `connect_timeout` deadline.
+With no selector, the node connects only after discovery finds one unique WUJI Glove. It keeps waiting when none are found and fails when multiple candidates are found. Set `serial_number` to disambiguate multiple devices. Selection, connection, identity reads, and retries share the `connect_timeout` deadline.
 
 ## Parameters
 
@@ -41,7 +41,7 @@ The node reads these 13 parameters only during startup. `joint_angles` is always
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `endpoint` | string | `""` | Wuji SDK address used for direct connection |
+| `endpoint` | string | `""` | WUJI SDK address used for direct connection |
 | `serial_number` | string | `""` | Selects a device by serial number |
 | `hand_side` | string | `""` | Selects `left` or `right` by the side in the SDK scan result. Empty doesn't filter by side |
 | `connect_timeout` | double | `10.0` | Overall timeout in seconds. Set to `0.0` to wait until ROS shutdown |
@@ -59,7 +59,7 @@ The node reads these 13 parameters only during startup. `joint_angles` is always
 
 ## Topics
 
-All 10 topics use keep-last 5, best-effort, volatile sensor-data QoS. Output rates are device-dependent because the Wuji SDK doesn't specify them.
+All 10 topics use keep-last 5, best-effort, volatile sensor-data QoS. Output rates are device-dependent because the WUJI SDK doesn't specify them.
 
 | Topic | Type | Policy | Enable Parameter |
 |-------|------|--------|------------------|

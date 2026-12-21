@@ -646,7 +646,7 @@ sdk::Status Hand2Node::Impl::select_and_connect() {
     if (config_.hand_side.empty()) {
       if (candidates.size() != 1U) {
         return sdk::Status::failure(
-            "multiple Wuji Hand 2 devices found; set endpoint, serial_number, or hand_side");
+            "multiple WUJI Hand 2 devices found; set endpoint, serial_number, or hand_side");
       }
       return connect_full_with_retry(candidate_config(candidates.front(), false), started_at);
     }
@@ -691,7 +691,7 @@ sdk::Status Hand2Node::Impl::select_and_connect() {
     }
 
     if (matches.size() > 1U) {
-      return sdk::Status::failure("multiple Wuji Hand 2 devices match hand_side " +
+      return sdk::Status::failure("multiple WUJI Hand 2 devices match hand_side " +
                                   config_.hand_side);
     }
     if (matches.size() == 1U && !unresolved_candidate && !has_operational_failure) {

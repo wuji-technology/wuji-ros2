@@ -175,7 +175,7 @@ def duration_value(value):
 
 def parse_args(args=None):
     parser = argparse.ArgumentParser(
-        description='Print Wuji Glove joint angles and stream rates.'
+        description='Print WUJI Glove joint angles and stream rates.'
     )
     parser.add_argument('--duration', type=duration_value, default=10.0)
     parser.add_argument(

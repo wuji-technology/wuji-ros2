@@ -1,6 +1,6 @@
 # wuji_msgs
 
-`wuji_msgs` defines the public ROS2 messages and services used by Wuji Hand 2 and Wuji Glove drivers.
+`wuji_msgs` defines the public ROS2 messages and services used by WUJI Hand 2 and WUJI Glove drivers.
 
 ## Messages
 
@@ -19,7 +19,7 @@
 
 In `FingertipTactile`, `point_forces` and `total_force` use N. `temperature` uses degrees Celsius.
 
-The Wuji Glove driver uses `TrackedPose`, `TrackedPoseArray`, `FingerJointAngles`, `HandJointAngles`, `TactileGrid`, `TactileZone`, and `TactileZoneArray`. `HandJointAngles` preserves each finger's angle count and confidence instead of projecting the data into a lossy standard joint message.
+The WUJI Glove driver uses `TrackedPose`, `TrackedPoseArray`, `FingerJointAngles`, `HandJointAngles`, `TactileGrid`, `TactileZone`, and `TactileZoneArray`. `HandJointAngles` preserves each finger's angle count and confidence instead of projecting the data into a lossy standard joint message.
 
 ## Services
 

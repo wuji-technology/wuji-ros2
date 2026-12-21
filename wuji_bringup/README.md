@@ -1,8 +1,8 @@
 # wuji_bringup
 
-`wuji_bringup` starts Wuji Hand 2 and Wuji Glove drivers. Hand 2 launch files integrate descriptions and an optional RViz view. The Glove launch contains only its data driver. The package also installs the status and wave Demos described below.
+`wuji_bringup` starts WUJI Hand 2 and WUJI Glove drivers. Hand 2 launch files integrate descriptions and an optional RViz view. The Glove launch contains only its data driver. The package also installs the status and wave Demos described below.
 
-## Wuji Hand 2 Launch
+## WUJI Hand 2 Launch
 
 ```bash
 ros2 launch wuji_bringup hand2.launch.py \
@@ -14,7 +14,7 @@ ros2 launch wuji_bringup hand2.launch.py \
 | Argument | Default | Description |
 |----------|---------|-------------|
 | `hand_side` | None | Required `left` or `right` value |
-| `model_revision` | `1` | `1` for Wuji Hand 2.1 or `2` for Wuji Hand 2.2 |
+| `model_revision` | `1` | `1` for WUJI Hand 2.1 or `2` for WUJI Hand 2.2 |
 | `namespace` | `""` | Shared namespace for both nodes |
 | `endpoint` | `""` | SDK endpoint for the selected hand |
 | `serial_number` | `""` | Serial number for the selected hand |
@@ -28,7 +28,7 @@ The launch file reads the URDF from the installed `wuji_hand2_1_description` or 
 
 The launch file doesn't publish a static transform from the hand root to a robot or world frame. The model root is the arm-flange mount frame, `l_mount` or `r_mount`. Connect it in the parent robot's TF tree. Hand 2.2 descriptions include fingertip sensor frames. Hand 2.1 descriptions don't include them, and bringup doesn't create replacement frames.
 
-## Wuji Glove Launch
+## WUJI Glove Launch
 
 Start one Glove data driver:
 
@@ -40,7 +40,7 @@ ros2 launch wuji_bringup glove.launch.py \
 | Argument | Default | Description |
 |----------|---------|-------------|
 | `namespace` | `""` | Namespace for the driver and all relative topics |
-| `endpoint` | `""` | Wuji SDK address for direct connection |
+| `endpoint` | `""` | WUJI SDK address for direct connection |
 | `serial_number` | `""` | Serial number selector |
 | `hand_side` | `""` | `left`, `right`, or empty |
 | `connect_timeout` | `10.0` | Overall selection and connection timeout in seconds |

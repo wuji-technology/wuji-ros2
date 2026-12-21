@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install the Wuji Hand 2 description packages from the ROS 2 testing apt
+# Install the WUJI Hand 2 description packages from the ROS 2 testing apt
 # repository. They aren't in the main repository until the next ROS 2 Lyrical
 # sync. Only these packages come from the testing repository: the script adds
 # a temporary source, installs them, and removes the source on exit.
