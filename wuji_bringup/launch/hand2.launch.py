@@ -85,7 +85,7 @@ def launch_nodes(context, driver_executable):
             OnProcessExit(
                 target_action=driver_node,
                 on_exit=[
-                    Shutdown(reason='Wuji Hand 2 driver exited'),
+                    Shutdown(reason='WUJI Hand 2 driver exited'),
                 ],
             )
         ),
@@ -116,7 +116,7 @@ def build_launch(driver_executable='wuji_hand2_node'):
             DeclareLaunchArgument(
                 'model_revision',
                 default_value='1',
-                description='Wuji Hand 2 model revision.',
+                description='WUJI Hand 2 model revision.',
                 choices=['1', '2'],
             ),
             DeclareLaunchArgument(

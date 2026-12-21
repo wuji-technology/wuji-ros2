@@ -88,7 +88,7 @@ def generate_launch_description():
             DeclareLaunchArgument(
                 'model_revision',
                 default_value='1',
-                description='Wuji Hand 2 model revision.',
+                description='WUJI Hand 2 model revision.',
                 choices=['1', '2'],
             ),
             DeclareLaunchArgument(

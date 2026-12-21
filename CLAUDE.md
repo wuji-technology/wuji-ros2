@@ -1,6 +1,6 @@
 # Agent Guidance
 
-This repository contains the Wuji ROS 2 wrapper.
+This repository contains the WUJI ROS 2 wrapper.
 
 - Keep source code, tests, and user documentation self-contained.
 - Do not add references to files or documentation outside this repository.

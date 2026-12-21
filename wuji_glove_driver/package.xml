@@ -2,8 +2,8 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>wuji_glove_driver</name>
-  <version>2026.12.7</version>
-  <description>ROS 2 driver for Wuji Glove.</description>
+  <version>2026.12.21</version>
+  <description>ROS 2 driver for WUJI Glove.</description>
   <maintainer email="support@wuji.tech">Wuji Technology</maintainer>
   <license>MIT</license>
   <url type="website">https://github.com/wuji-technology/wuji-ros2</url>

@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/wuji-technology/wuji-ros2)](https://github.com/wuji-technology/wuji-ros2/releases)
 
-Wuji ROS2 packages connect Wuji Hand 2 and Wuji Glove to the ROS graph. The repository provides source-built drivers, public interfaces, launch integration, device listing, and a vendor package that fetches the Wuji SDK C library. The wrapper keeps device-specific behavior small and uses standard ROS messages where practical.
+WUJI ROS2 packages connect WUJI Hand 2 and WUJI Glove to the ROS graph. The repository provides source-built drivers, public interfaces, launch integration, device listing, and a vendor package that fetches the WUJI SDK C library. The wrapper keeps device-specific behavior small and uses standard ROS messages where practical.
 
 ## Supported Environment
 
@@ -11,8 +11,8 @@ Wuji ROS2 packages connect Wuji Hand 2 and Wuji Glove to the ROS graph. The repo
 | ROS2 | Lyrical |
 | Operating system | Ubuntu Linux |
 | Architecture | x86_64 and aarch64 |
-| Device | Wuji Hand 2 and Wuji Glove |
-| Description | Wuji Hand 2.1 and Wuji Hand 2.2 |
+| Device | WUJI Hand 2 and WUJI Glove |
+| Description | WUJI Hand 2.1 and WUJI Hand 2.2 |
 | Installation | Source build |
 
 ## Repository Structure
@@ -23,10 +23,10 @@ Wuji ROS2 packages connect Wuji Hand 2 and Wuji Glove to the ROS graph. The repo
 ├── scripts/                        // Description installer and hardware test entry points
 ├── test/                           // Repository documentation and hardware-gate tests
 ├── wuji_bringup/                   // Launch files, RViz config, and Demos
-├── wuji_glove_driver/              // Wuji Glove ROS2 driver
-├── wuji_hand2_driver/              // Wuji Hand 2 ROS2 driver
-├── wuji_msgs/                      // Wuji ROS messages and services
-├── wuji_sdk_vendor/                // Wuji SDK C vendor package
+├── wuji_glove_driver/              // WUJI Glove ROS2 driver
+├── wuji_hand2_driver/              // WUJI Hand 2 ROS2 driver
+├── wuji_msgs/                      // WUJI ROS messages and services
+├── wuji_sdk_vendor/                // WUJI SDK C vendor package
 ├── wuji_tools/                     // Device command-line tools
 ├── .clang-format                   // C++ formatting rules
 └── README.md
@@ -53,9 +53,9 @@ colcon build --cmake-args -DBUILD_TESTING=OFF
 source install/setup.bash
 ```
 
-`scripts/install_hand2_descriptions.sh` installs the Wuji Hand 2 description packages from the ROS 2 testing apt repository until they are available in the main ROS 2 apt repository. The script adds the testing repository only for these two packages and removes it before it exits, so other ROS packages on the machine still come from the main repository.
+`scripts/install_hand2_descriptions.sh` installs the WUJI Hand 2 description packages from the ROS 2 testing apt repository until they are available in the main ROS 2 apt repository. The script adds the testing repository only for these two packages and removes it before it exits, so other ROS packages on the machine still come from the main repository.
 
-The build downloads and verifies the Wuji SDK archive for the active architecture. For an offline build, extract a matching Wuji SDK C release and add `-DWUJI_SDK_ROOT=<sdk-root>` to the CMake arguments.
+The build downloads and verifies the WUJI SDK archive for the active architecture. For an offline build, extract a matching WUJI SDK C release and add `-DWUJI_SDK_ROOT=<sdk-root>` to the CMake arguments.
 
 ### List Devices
 
@@ -69,7 +69,7 @@ Use the reported serial number to select one device explicitly.
 
 ### Start the Driver
 
-Start one Wuji Hand 2 driver node:
+Start one WUJI Hand 2 driver node:
 
 ```bash
 ros2 run wuji_hand2_driver wuji_hand2_node \
@@ -84,14 +84,14 @@ ros2 launch wuji_bringup hand2_view.launch.py \
   namespace:=<namespace>
 ```
 
-Start one Wuji Glove driver with its data-only launch:
+Start one WUJI Glove driver with its data-only launch:
 
 ```bash
 ros2 launch wuji_bringup glove.launch.py \
   serial_number:=<serial-number> namespace:=<namespace>
 ```
 
-When only one Wuji Glove is reachable, all selectors can remain empty. See the [`wuji_glove_driver` guide](wuji_glove_driver/README.md) for its 10 published topics and selection rules.
+When only one WUJI Glove is reachable, all selectors can remain empty. See the [`wuji_glove_driver` guide](wuji_glove_driver/README.md) for its 10 published topics and selection rules.
 
 ### Demos and Safety
 
@@ -102,7 +102,7 @@ ros2 run wuji_bringup hand2_status_demo --ros-args \
   -r __ns:=/<namespace>
 ```
 
-Wuji Hand 2 currently doesn't provide an orientation estimate. The driver marks orientation unavailable with `orientation_covariance[0] = -1`.
+WUJI Hand 2 currently doesn't provide an orientation estimate. The driver marks orientation unavailable with `orientation_covariance[0] = -1`.
 
 Stop the view launch, then start the driver with control enabled before running the wave Demo:
 
@@ -122,7 +122,7 @@ ros2 run wuji_bringup hand2_wave_demo --ros-args \
 
 Before starting or restarting the wave Demo, confirm that the hand is unloaded and at its zero target. Each start publishes zero targets for 1 second before it begins the wave. See the [`wuji_bringup` guide](wuji_bringup/README.md) for the full launch arguments, Demo behavior, and troubleshooting.
 
-The Wuji Glove status Demo is read-only. It prints every received joint-angle frame, then reports frame counts and average receive rates:
+The WUJI Glove status Demo is read-only. It prints every received joint-angle frame, then reports frame counts and average receive rates:
 
 ```bash
 ros2 run wuji_bringup glove_status_demo --ros-args \
@@ -133,14 +133,14 @@ ros2 run wuji_bringup glove_status_demo --ros-args \
 
 | Package | Purpose |
 |---------|---------|
-| [`wuji_glove_driver`](wuji_glove_driver/README.md) | Publishes Wuji Glove joint, pose, IMU, tactile, and point-cloud data |
-| [`wuji_hand2_driver`](wuji_hand2_driver/README.md) | Publishes Wuji Hand 2 data and exposes command and configuration endpoints |
+| [`wuji_glove_driver`](wuji_glove_driver/README.md) | Publishes WUJI Glove joint, pose, IMU, tactile, and point-cloud data |
+| [`wuji_hand2_driver`](wuji_hand2_driver/README.md) | Publishes WUJI Hand 2 data and exposes command and configuration endpoints |
 | [`wuji_msgs`](wuji_msgs/README.md) | Defines pose, joint-angle, tactile, raw joint diagnostic, and control interfaces |
-| [`wuji_sdk_vendor`](wuji_sdk_vendor/README.md) | Installs the Wuji SDK C header, shared library, license, and CMake target |
+| [`wuji_sdk_vendor`](wuji_sdk_vendor/README.md) | Installs the WUJI SDK C header, shared library, license, and CMake target |
 | [`wuji_tools`](wuji_tools/README.md) | Provides the `wuji_list` device scanner |
-| [`wuji_bringup`](wuji_bringup/README.md) | Starts Wuji Hand 2 or Wuji Glove drivers and installs status and wave Demos |
+| [`wuji_bringup`](wuji_bringup/README.md) | Starts WUJI Hand 2 or WUJI Glove drivers and installs status and wave Demos |
 
-See the [Wuji Hand 2 driver interfaces](wuji_hand2_driver/README.md) and [Wuji Glove driver interfaces](wuji_glove_driver/README.md) for topics, parameters, lifecycle behavior, and hardware tests. See the [Wuji SDK reference](https://docs.wuji.tech/docs/en/wuji-hand/latest/sdk-reference) for the underlying device API.
+See the [WUJI Hand 2 driver interfaces](wuji_hand2_driver/README.md) and [WUJI Glove driver interfaces](wuji_glove_driver/README.md) for topics, parameters, lifecycle behavior, and hardware tests. See the [WUJI SDK reference](https://docs.wuji.tech/docs/en/wuji-hand/latest/sdk-reference) for the underlying device API.
 
 ## Troubleshooting
 
@@ -148,7 +148,7 @@ See the [Wuji Hand 2 driver interfaces](wuji_hand2_driver/README.md) and [Wuji G
 
    Run `sudo rosdep init` if rosdep has never been set up on this machine. Then run `rosdep update`, `scripts/install_hand2_descriptions.sh`, and `rosdep install --from-paths . --ignore-src -r -y`, and rebuild.
 
-2. **The Wuji SDK download fails**
+2. **The WUJI SDK download fails**
 
    Check access to GitHub Releases. For an offline build, provide an extracted SDK with `-DWUJI_SDK_ROOT=<sdk-root>`.
 
@@ -158,7 +158,7 @@ See the [Wuji Hand 2 driver interfaces](wuji_hand2_driver/README.md) and [Wuji G
 
 4. **The status Demo reports missing data**
 
-   Use the same namespace for the launch and Demo. For Wuji Hand 2, keep `publish_joint_diagnostics` and `publish_imu` enabled. For Wuji Glove, `joint_angles` is required and missing optional streams only produce warnings.
+   Use the same namespace for the launch and Demo. For WUJI Hand 2, keep `publish_joint_diagnostics` and `publish_imu` enabled. For WUJI Glove, `joint_angles` is required and missing optional streams only produce warnings.
 
 5. **The wave Demo doesn't move the hand**
 

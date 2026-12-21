@@ -1,10 +1,10 @@
 # wuji_sdk_vendor
 
-`wuji_sdk_vendor` installs the Wuji SDK C header, shared library, SDK license, and imported CMake target for ROS2 packages.
+`wuji_sdk_vendor` installs the WUJI SDK C header, shared library, SDK license, and imported CMake target for ROS2 packages.
 
 ## Build Behavior
 
-The package supports x86_64 and aarch64 Linux targets. By default, CMake selects the matching archive from a pinned Wuji SDK GitHub Release, checks its digest and ELF architecture, and checks that the library exports `wuji_version`.
+The package supports x86_64 and aarch64 Linux targets. By default, CMake selects the matching archive from a pinned WUJI SDK GitHub Release, checks its digest and ELF architecture, and checks that the library exports `wuji_version`.
 
 Use an extracted SDK C release for an offline or pre-fetched build:
 
@@ -32,7 +32,7 @@ find_package(wuji_sdk_vendor REQUIRED)
 target_link_libraries(my_target PRIVATE wuji_sdk_vendor::wuji_sdk_c)
 ```
 
-The installed shared library keeps its Wuji SDK license. The ROS package itself uses the repository MIT license.
+The installed shared library keeps its WUJI SDK license. The ROS package itself uses the repository MIT license.
 
 ## Contact
 

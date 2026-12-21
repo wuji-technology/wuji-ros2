@@ -196,7 +196,7 @@ int run_wuji_list(const std::vector<std::string_view>& args, const ScanApi& api,
         return EXIT_FAILURE;
       }
       const std::string side = hand_side_name(device.handedness);
-      // Only Wuji Glove firmware detects its side in hardware, so only there can an upgrade help.
+      // Only WUJI Glove firmware detects its side in hardware, so only there can an upgrade help.
       if (side == "unknown" && device.device_id == WUJI_DEVICE_TYPE_WUJI_GLOVE) {
         print_error(errors, *serial_number + " did not report its hand side; upgrade its firmware");
       }

@@ -1,6 +1,6 @@
 # Contributing to wuji-ros2
 
-Thank you for contributing to the Wuji ROS2 wrapper.
+Thank you for contributing to the WUJI ROS2 wrapper.
 
 ## Before You Start
 
@@ -21,7 +21,7 @@ Keep source, tests, and user documentation within this repository root. Review [
 - Use C++17 and follow `.clang-format`.
 - Add or update focused tests for behavior changes.
 - Run the verification commands below before opening a pull request.
-- Don't run hardware tests without the opt-ins and safety setup in the [Wuji Hand 2](wuji_hand2_driver/README.md#hardware-tests) and [Wuji Glove](wuji_glove_driver/README.md#hardware-tests) hardware test guides.
+- Don't run hardware tests without the opt-ins and safety setup in the [WUJI Hand 2](wuji_hand2_driver/README.md#hardware-tests) and [WUJI Glove](wuji_glove_driver/README.md#hardware-tests) hardware test guides.
 
 ## Verify Changes
 

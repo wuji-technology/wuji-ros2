@@ -212,7 +212,7 @@ HardwareStatus scan_for_selected_device(ReadOnlyHardwareApi& api,
     }
   }
   if (!selected_hand_found) {
-    return HardwareStatus::failure("scan did not report selected Wuji Hand 2 serial " +
+    return HardwareStatus::failure("scan did not report selected WUJI Hand 2 serial " +
                                    config.serial_number);
   }
   std::cout << "scan: found selected serial " << config.serial_number << std::endl;

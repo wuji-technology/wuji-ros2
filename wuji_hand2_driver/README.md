@@ -1,6 +1,6 @@
 # wuji_hand2_driver
 
-`wuji_hand2_driver` connects one Wuji Hand 2 to ROS2. It publishes state and sensor streams, accepts joint commands, and exposes device controls.
+`wuji_hand2_driver` connects one WUJI Hand 2 to ROS2. It publishes state and sensor streams, accepts joint commands, and exposes device controls.
 
 ## Run the Node
 
@@ -11,7 +11,7 @@ ros2 run wuji_hand2_driver wuji_hand2_node \
   --ros-args -p serial_number:=<serial-number>
 ```
 
-You can also select a device with `endpoint` or `hand_side`. If no selector is set, the node connects only when discovery finds one unique Wuji Hand 2. It exits when discovery finds multiple candidates.
+You can also select a device with `endpoint` or `hand_side`. If no selector is set, the node connects only when discovery finds one unique WUJI Hand 2. It exits when discovery finds multiple candidates.
 
 All topic and service names are relative. Use a ROS namespace to run more than one driver.
 
@@ -21,7 +21,7 @@ The node reads parameters only during startup.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `endpoint` | string | `""` | Wuji SDK address used for direct connection |
+| `endpoint` | string | `""` | WUJI SDK address used for direct connection |
 | `serial_number` | string | `""` | Selects a device by serial number |
 | `hand_side` | string | `""` | Selects a `left` or `right` device. Empty doesn't filter by side |
 | `connect_timeout` | double | `10.0` | Overall selection and connection timeout in seconds. Set to `0.0` to wait without a deadline |
@@ -36,23 +36,23 @@ When both `serial_number` and `hand_side` are set, the serial number selects the
 
 | Topic | Type | Direction | QoS | Rate |
 |-------|------|-----------|-----|------|
-| `joint_states` | `sensor_msgs/msg/JointState` | Published | Keep last 5, best effort, volatile | Device-dependent, and the Wuji SDK doesn't specify a rate |
-| `joint_commands` | `sensor_msgs/msg/JointState` | Subscribed | Keep last 1, best effort, volatile | The Wuji SDK accepts up to 1 kHz |
-| `joint_diagnostics` | `wuji_msgs/msg/JointDiagnosticsArray` | Published | Keep last 5, best effort, volatile | Device-dependent, and the Wuji SDK doesn't specify a rate |
-| `imu` | `sensor_msgs/msg/Imu` | Published | Keep last 5, best effort, volatile | About 100 Hz in the Wuji SDK contract |
-| `fingertip_tactile/thumb` | `wuji_msgs/msg/FingertipTactile` | Published | Keep last 5, best effort, volatile | Device-dependent, and the Wuji SDK doesn't specify a rate |
-| `fingertip_tactile/index` | `wuji_msgs/msg/FingertipTactile` | Published | Keep last 5, best effort, volatile | Device-dependent, and the Wuji SDK doesn't specify a rate |
-| `fingertip_tactile/middle` | `wuji_msgs/msg/FingertipTactile` | Published | Keep last 5, best effort, volatile | Device-dependent, and the Wuji SDK doesn't specify a rate |
-| `fingertip_tactile/ring` | `wuji_msgs/msg/FingertipTactile` | Published | Keep last 5, best effort, volatile | Device-dependent, and the Wuji SDK doesn't specify a rate |
-| `fingertip_tactile/pinky` | `wuji_msgs/msg/FingertipTactile` | Published | Keep last 5, best effort, volatile | Device-dependent, and the Wuji SDK doesn't specify a rate |
+| `joint_states` | `sensor_msgs/msg/JointState` | Published | Keep last 5, best effort, volatile | Device-dependent, and the WUJI SDK doesn't specify a rate |
+| `joint_commands` | `sensor_msgs/msg/JointState` | Subscribed | Keep last 1, best effort, volatile | The WUJI SDK accepts up to 1 kHz |
+| `joint_diagnostics` | `wuji_msgs/msg/JointDiagnosticsArray` | Published | Keep last 5, best effort, volatile | Device-dependent, and the WUJI SDK doesn't specify a rate |
+| `imu` | `sensor_msgs/msg/Imu` | Published | Keep last 5, best effort, volatile | About 100 Hz in the WUJI SDK contract |
+| `fingertip_tactile/thumb` | `wuji_msgs/msg/FingertipTactile` | Published | Keep last 5, best effort, volatile | Device-dependent, and the WUJI SDK doesn't specify a rate |
+| `fingertip_tactile/index` | `wuji_msgs/msg/FingertipTactile` | Published | Keep last 5, best effort, volatile | Device-dependent, and the WUJI SDK doesn't specify a rate |
+| `fingertip_tactile/middle` | `wuji_msgs/msg/FingertipTactile` | Published | Keep last 5, best effort, volatile | Device-dependent, and the WUJI SDK doesn't specify a rate |
+| `fingertip_tactile/ring` | `wuji_msgs/msg/FingertipTactile` | Published | Keep last 5, best effort, volatile | Device-dependent, and the WUJI SDK doesn't specify a rate |
+| `fingertip_tactile/pinky` | `wuji_msgs/msg/FingertipTactile` | Published | Keep last 5, best effort, volatile | Device-dependent, and the WUJI SDK doesn't specify a rate |
 
 The fingertip `point_forces` use N. `total_force` also uses N, and `temperature` uses degrees Celsius. IMU angular velocity uses rad/s, and linear acceleration uses m/s². The driver publishes the SDK frame ID and converts the SDK Unix timestamp in microseconds to the ROS timestamp.
 
-Wuji Hand 2 currently doesn't provide an orientation estimate. The driver sets `orientation_covariance[0]` to `-1` to mark orientation unavailable.
+WUJI Hand 2 currently doesn't provide an orientation estimate. The driver sets `orientation_covariance[0]` to `-1` to mark orientation unavailable.
 `JointState.position` uses rad, `velocity` uses rad/s, and `effort` uses A as the current SDK contract. The effort field is a current-like torque proxy, not measured N·m.
 Published `joint_states` entries follow the valid entries in each SDK frame. The driver keeps `name`, `position`, `velocity`, and `effort` aligned, but it doesn't promise dense-index ordering for state messages.
 
-The `joint_diagnostics` topic directly publishes per-joint hardware data from the Wuji SDK, including status, error, electrical, temperature, and communication fields. It isn't a ROS standard health interface. The driver doesn't publish `/diagnostics`.
+The `joint_diagnostics` topic directly publishes per-joint hardware data from the WUJI SDK, including status, error, electrical, temperature, and communication fields. It isn't a ROS standard health interface. The driver doesn't publish `/diagnostics`.
 
 ### Joint Diagnostics Fields
 
@@ -117,7 +117,7 @@ Services use the default reliable ROS service QoS.
 | `set_effort_limit` | `wuji_msgs/srv/SetEffortLimit` | Sets one nonnegative finite SDK current limit in A for all joints |
 | `set_effort_limits` | `wuji_msgs/srv/SetEffortLimits` | Sets 20 nonnegative finite SDK current limits in A, in dense order |
 | `set_mit_params` | `wuji_msgs/srv/SetMitParams` | Sets 20 nonnegative finite SDK-native `kp` and `kd` values in dense order. The SDK does not define physical units for either value |
-| `emergency_stop` | `std_srvs/srv/Trigger` | Calls the Wuji SDK whole-hand hard stop |
+| `emergency_stop` | `std_srvs/srv/Trigger` | Calls the WUJI SDK whole-hand hard stop |
 | `calibrate_tactile` | `std_srvs/srv/Trigger` | Starts five-finger tactile calibration and polls readiness against a 30-second deadline |
 
 A mask with all entries set to `false` is a valid no-op. Fixed-array services don't accept joint names or partial arrays. A failed command or service reports an error but doesn't stop the node.
@@ -126,7 +126,7 @@ A mask with all entries set to `false` is a valid no-op. Fixed-array services do
 
 Rejected commands and SDK send failures produce throttled ROS error logs. A command failure doesn't stop, disable, or latch the node.
 
-Before calling `calibrate_tactile`, secure the hand and keep all sensor surfaces unloaded. Calibration doesn't disable joints or pause data streams. The driver checks the 30-second polling deadline before each synchronous status call and between polling passes. It retries an individual Wuji SDK status timeout before that deadline. An in-flight synchronous SDK call can extend the service wall time beyond 30 seconds. Other SDK errors end the service call.
+Before calling `calibrate_tactile`, secure the hand and keep all sensor surfaces unloaded. Calibration doesn't disable joints or pause data streams. The driver checks the 30-second polling deadline before each synchronous status call and between polling passes. It retries an individual WUJI SDK status timeout before that deadline. An in-flight synchronous SDK call can extend the service wall time beyond 30 seconds. Other SDK errors end the service call.
 
 ## Lifecycle and Health
 
